@@ -1,11 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Mono:wght@400;500;700&family=Google+Sans+Display:wght@400;500;700&display=swap');
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap');
 
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  cursor: var(--accent-color);
+}
+
+/* Optimized scrolling performance */
+* {
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Disable animations on low-end devices */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 :root {
@@ -24,15 +43,22 @@ html {
 
 body {
   margin: 0;
-  font-family: 'Roboto', sans-serif;
+  font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   overflow-x: hidden;
   transition: background-color var(--transition-speed) ease;
+  scroll-behavior: smooth;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Google Sans', sans-serif;
+  font-family: 'Google Sans Display', 'Google Sans', sans-serif;
   line-height: 1.2;
   margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+code, pre, kbd, samp {
+  font-family: 'Google Sans Mono', 'Courier New', monospace;
+  font-weight: 400;
 }
 
 p {

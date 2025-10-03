@@ -126,7 +126,12 @@ const AuthPage = () => {
     return Object.keys(newErrors).length === 0;
   };
 const handleOAuthLogin = (provider) => {
-  window.location.href = `https://gdg-website-2025-oghz.vercel.app/api/auth/${provider}`;
+  // Store intended path for redirect after login
+  localStorage.setItem('intendedPath', window.location.pathname);
+  
+  // Use environment variable for API URL or fallback to localhost
+  const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+  window.location.href = `${API_URL}/api/auth/${provider}`;
 };
   const handleSubmit = async (e) => {
     e.preventDefault();

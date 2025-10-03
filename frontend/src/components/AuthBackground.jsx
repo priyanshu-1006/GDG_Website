@@ -67,9 +67,9 @@ const AuthBackground = () => {
   const generateCircles = () => {
     const colors = [
       '#4285F4', // Google Blue
-      '#EA4335', // Google Red
-      '#FBBC05', // Google Yellow
-      '#34A853', // Google Green
+      '#DB4437', // Google Red
+      '#F4B400', // Google Yellow
+      '#0F9D58', // Google Green
     ];
     
     return colors.map((color, index) => (

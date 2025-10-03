@@ -16,7 +16,7 @@ const StyledCanvas = styled.canvas`
 const BackgroundParticles = () => {
   const canvasRef = useRef(null);
   const { theme } = useTheme();
-  console.log("theme",theme)
+  // Theme-aware particle colors
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -40,8 +40,8 @@ const BackgroundParticles = () => {
 
       const colors =
         theme.name === 'dark'
-          ? ['#4285f4', '#34a853', '#fbbc04', '#ea4335', '#ffffff']
-          : ['#4285f4', '#34a853', '#fbbc04', '#ea4335', '#aaaaaa'];
+          ? ['#0057e7', '#008744', '#ffa700', '#d62d20', '#ffffff']
+          : ['#0057e7', '#008744', '#ffa700', '#d62d20', '#aaaaaa'];
 
       for (let i = 0; i < particleCount; i++) {
         particles.push({

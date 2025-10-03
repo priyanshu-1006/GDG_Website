@@ -125,7 +125,7 @@ const RegisterModal = ( {event, onClose} ) => {
     reason: '',
     eventId: event?.id || '', // Assuming event has an _id field
   });
-  console.log("ye h event",event)
+  // Event data handling
   const [errors, setErrors] = useState({});
   const [step, setStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -200,7 +200,7 @@ const RegisterModal = ( {event, onClose} ) => {
     setIsSubmitting(true);
 
     try {
-      console.log("hi")
+      // Submitting form data
       const response = await axios.post(`https://gdg-website-2025-oghz.vercel.app/api/auth/enquiry/registerforevent`, formData);
       console.log("Response from server:", response.data);
       if (!response.ok) {

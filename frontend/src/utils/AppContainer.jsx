@@ -1,6 +1,6 @@
 import React from 'react'
-import Header from '../components/Header'
-import Footer from '../components/Footer'
+import ModernHeader from '../components/ModernHeader'
+import ModernFooter from '../components/ModernFooter'
 import styled from 'styled-components'
 import Space from '../components/Space'
 import { Outlet } from 'react-router-dom'
@@ -19,12 +19,12 @@ export default function AppContainer() {
   return (
           <Container>
             <BackgroundParticles />
-            <Header />
+            <ModernHeader />
             <Main>
               <Outlet />
             </Main>
             <Space />
-            <Footer />
+            <ModernFooter />
           </Container>
   )
 }

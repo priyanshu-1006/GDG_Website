@@ -191,10 +191,10 @@ const AboutSection = () => {
               <StatNumber $color="blue">
                 {
                   // Animated counter would be implemented with GSAP in a real app
-                  "1000+"
+                  "Growing"
                 }
               </StatNumber>
-              <StatLabel>Community Members</StatLabel>
+              <StatLabel>Tech Community</StatLabel>
             </StatItem>
             
             <StatItem
@@ -206,10 +206,10 @@ const AboutSection = () => {
               <StatNumber $color="red">
                 {
                   // Animated counter would be implemented with GSAP in a real app
-                  "40+"
+                  "Regular"
                 }
               </StatNumber>
-              <StatLabel>Events Organized</StatLabel>
+              <StatLabel>Learning Sessions</StatLabel>
             </StatItem>
             
             <StatItem
@@ -221,10 +221,10 @@ const AboutSection = () => {
               <StatNumber $color="green">
                 {
                   // Animated counter would be implemented with GSAP in a real app
-                  "10+"
+                  "Expert"
                 }
               </StatNumber>
-              <StatLabel>Speakers</StatLabel>
+              <StatLabel>Mentorship</StatLabel>
             </StatItem>
             
             <StatItem

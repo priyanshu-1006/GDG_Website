@@ -7,10 +7,14 @@ import AppContainer from './utils/AppContainer'
 import Spinner from './components/GDG-Spinner'
 import CertificateDisplay from './pages/CertificateDisplay'
 import CheckOut from './pages/CheckOut'
+import ToastProvider from './components/ToastProvider'
+
 const HomePage =lazy(()=>import( './pages/HomePage'));
 const Events =lazy(()=>import('./pages/Events'));
+const ModernEventsPage =lazy(()=>import('./pages/ModernEventsPage'));
 const Team =lazy(()=>import('./pages/Team'));
 const AuthPage=lazy(()=>import('./pages/AuthPage'));
+const ModernAboutPage =lazy(()=>import('./pages/ModernAboutPage'));
 
 const AuthProvider =lazy(()=>import('./contexts/AuthContext'));
 const AuthCallback =lazy(()=>import('./pages/AuthCallback'));
@@ -26,26 +30,27 @@ function App() {
 
   return (
     <AuthProvider>
-      <Suspense fallback={<Spinner />}>
-      {/* Using StyledThemeProvider to apply the theme */}
-        <StyledThemeProvider theme={theme}>
-      <GlobalStyles />
-      <FollowCursor />
-      <Routes>
-            <Route element={<AppContainer />} >
-             <Route path='/' index element={<HomePage />} />
-            <Route path='/events' element={<Events />} />
-            <Route path='/about' element={<About />} />
-            <Route path='/team' element={<Team />} />
-            
-             </Route>
-             <Route path='/auth' element={<AuthPage />} />
-             <Route path="/auth/callback" element={<AuthCallback/>} />
-             <Route path="/verification/:serial" element={<CertificateDisplay />} />
-             <Route path='/rsvp' element={<CheckOut />} />
-          </Routes>
-    </StyledThemeProvider>
-      </Suspense>
+      <ToastProvider>
+        <Suspense fallback={<Spinner />}>
+          {/* Using StyledThemeProvider to apply the theme */}
+          <StyledThemeProvider theme={theme}>
+            <GlobalStyles />
+            <FollowCursor />
+            <Routes>
+              <Route element={<AppContainer />} >
+                <Route path='/' index element={<HomePage />} />
+                <Route path='/events' element={<ModernEventsPage />} />
+                <Route path='/about' element={<ModernAboutPage />} />
+                <Route path='/team' element={<Team />} />
+              </Route>
+              <Route path='/auth' element={<AuthPage />} />
+              <Route path="/auth/callback" element={<AuthCallback/>} />
+              <Route path="/verification/:serial" element={<CertificateDisplay />} />
+              <Route path='/rsvp' element={<CheckOut />} />
+            </Routes>
+          </StyledThemeProvider>
+        </Suspense>
+      </ToastProvider>
     </AuthProvider>
   )
 }

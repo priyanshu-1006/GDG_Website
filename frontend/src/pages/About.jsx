@@ -15,9 +15,9 @@ const Aboutid = styled.section`
   background: linear-gradient(
     135deg,
     #4285f4 0%,   /* Google Blue */
-    #ea4335 25%,  /* Google Red */
-    #fbbc05 50%,  /* Google Yellow */
-    #34a853 75%,  /* Google Green */
+    #DB4437 25%,  /* Google Red */
+    #F4B400 50%,  /* Google Yellow */
+    #0F9D58 75%,  /* Google Green */
     #4285f4 100%  /* Loop back to Blue */
   );
   -webkit-background-clip: text;
@@ -328,16 +328,16 @@ const About = () => {
 
         <AboutStats>
           <div className="stat-card">
-            <span className="stat-number">1000+</span>
-            <span className="stat-label">Community Members</span>
+            <span className="stat-number">Growing</span>
+            <span className="stat-label">Tech Community</span>
           </div>
           <div className="stat-card">
-            <span className="stat-number">50+</span>
-            <span className="stat-label">Events Organized</span>
+            <span className="stat-number">Regular</span>
+            <span className="stat-label">Learning Sessions</span>
           </div>
           <div className="stat-card">
-            <span className="stat-number">10+</span>
-            <span className="stat-label">Speakers</span>
+            <span className="stat-number">Expert</span>
+            <span className="stat-label">Mentorship</span>
           </div>
           <div className="stat-card">
             <span className="stat-number">2+</span>

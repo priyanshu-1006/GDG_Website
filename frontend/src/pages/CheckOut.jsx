@@ -187,7 +187,7 @@ function CheckOut() {
       <span>Reporting Time: <strong>9:30 AM sharp</strong>. Be punctual.</span>
     </li>
     <li>
-      <div style={{ background: "#ea4335" }}></div>
+      <div style={{ background: "#DB4437" }}></div>
       <span>Dress Code: <strong>Formal attire</strong> is mandatory for all participants.</span>
     </li>
     <li>
@@ -196,11 +196,11 @@ function CheckOut() {
     </li>
     <li>
 
-      <div style={{ background: "#34a853" }}></div>
+      <div style={{ background: "#0F9D58" }}></div>
       <span>Maintain professional behavior. Professors or faculty may inspect anytime.</span>
     </li>
     <li>
-      <div style={{ background: "#fbbc05" }}></div>
+      <div style={{ background: "#F4B400" }}></div>
       <span>Keep your phones on silent and avoid unnecessary disturbances.</span>
     </li>
     

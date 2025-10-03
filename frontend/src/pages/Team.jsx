@@ -1295,8 +1295,7 @@ export default function Team() {
     setUpload(true);
   }
   const filteredMembers = selectedYear?.includes('GDG Lead') ? teamData.filter(member => member?.position?.includes("GDG Lead")) : teamData?.filter(member => member?.year === selectedYear);
-  console.log("fileUrll", fileUrl)
-  console.log("filtered member", filteredMembers)
+  // Filter team members based on selected year
 
   return (
     <>

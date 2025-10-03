@@ -43,7 +43,7 @@ function reducer(state, action) {
 }
 
 export default function AuthProvider({ children }) {
-  const API_BASE_URL = "https://gdg-website-2025-oghz.vercel.app/";
+  const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
   const [{ user, isAuthenticated, loading, error, value, fileUrl,activeEvent }, dispatch] =
     useReducer(reducer, initialState);
@@ -82,6 +82,31 @@ export default function AuthProvider({ children }) {
   }, [fileUrl,activeEvent]);
 
   const login = () => dispatch({ type: "login" });
+  
+  const loginWithToken = async (token) => {
+    try {
+      dispatch({ type: "loading", payload: true });
+      
+      // Store the token
+      localStorage.setItem("token", token);
+      
+      // Fetch user data using the token
+      const response = await axios.get(`${API_BASE_URL}/api/auth/me`, {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      });
+      
+      dispatch({ type: "setUser", payload: response.data.user });
+      return response.data.user;
+    } catch (error) {
+      console.error("Login with token failed:", error);
+      localStorage.removeItem("token");
+      dispatch({ type: "error", payload: "Authentication failed" });
+      throw error;
+    }
+  };
+  
   const logout = () => {
     localStorage.removeItem("token");
     dispatch({ type: "logout" });
@@ -97,15 +122,16 @@ export default function AuthProvider({ children }) {
     <Authcontext.Provider
       value={{
         user,
-    isAuthenticated,
-    loading,
-    error,
-    login,
-    logout,
-    onEvent,
-    url,
-    fileUrl,
-    activeEvent,
+        isAuthenticated,
+        loading,
+        error,
+        login,
+        loginWithToken,
+        logout,
+        onEvent,
+        url,
+        fileUrl,
+        activeEvent,
       }}
     >
       {children}

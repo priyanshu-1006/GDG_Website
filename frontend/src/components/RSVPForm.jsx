@@ -52,7 +52,7 @@ const FormContainer = styled.form`
 const ErrorMessage = styled.p`
   margin-top: 0.25rem;
   font-size: 0.875rem;
-  color: #ea4335;
+  color: #DB4437;
   display: flex;
   align-items: center;
   gap: 0.25rem;
@@ -63,8 +63,8 @@ const ErrorBox = styled.div`
   padding: 1rem;
   border-radius: 0.75rem;
   border: 1px solid #fca5a5;
-  background: rgba(234, 67, 53, 0.1);
-  color: #ea4335;
+  background: rgba(219, 68, 55, 0.1);
+  color: #DB4437;
   font-size: 0.875rem;
   display: flex;
   align-items: center;
@@ -197,7 +197,7 @@ const RSVPForm = ({ eventId, onSuccess }) => {
     return (
       <SuccessBox>
         <SuccessIconWrapper>
-          {formData.email===email?<Heart size={32} color="#e63946" />:<CheckCircle size={32} color="#34a853" />}
+          {formData.email===email?<Heart size={32} color="#e63946" />:<CheckCircle size={32} color="#0F9D58" />}
         </SuccessIconWrapper>
         <h3>Registration Successful!</h3>
         <p>Thank you for registering. You'll receive a confirmation email shortly.</p>
